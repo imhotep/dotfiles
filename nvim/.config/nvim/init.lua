@@ -367,7 +367,8 @@ require('lazy').setup({
       }
 
       local ensure_installed = vim.tbl_keys(servers or {})
-      vim.list_extend(ensure_installed, {})
+      -- CUSTOM: keep the conform.nvim formatters installed via mason
+      vim.list_extend(ensure_installed, { 'isort', 'black', 'prettier' })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
       for name, server in pairs(servers) do
@@ -401,7 +402,7 @@ require('lazy').setup({
           return nil
         else
           return {
-            timeout_ms = 500,
+            timeout_ms = 1000, -- 500 was too tight: isort+black (venv python starts) can exceed it under load
             lsp_format = 'fallback',
           }
         end
@@ -543,6 +544,9 @@ require('lazy').setup({
   -- require 'kickstart.plugins.autopairs',
   require 'kickstart.plugins.neo-tree',
   require 'kickstart.plugins.claudecode',
+  require 'kickstart.plugins.render-markdown',
+  require 'kickstart.plugins.markdown-preview',
+  require 'kickstart.plugins.snacks-image',
   -- require 'kickstart.plugins.gitsigns',
 
   -- { import = 'custom.plugins' },
