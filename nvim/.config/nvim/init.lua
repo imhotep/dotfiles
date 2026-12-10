@@ -545,6 +545,8 @@ require('lazy').setup({
   require 'kickstart.plugins.neo-tree',
   require 'kickstart.plugins.claudecode',
   require 'kickstart.plugins.render-markdown',
+  require 'kickstart.plugins.markdown-preview',
+  require 'kickstart.plugins.snacks-image',
   -- require 'kickstart.plugins.gitsigns',
 
   -- { import = 'custom.plugins' },
