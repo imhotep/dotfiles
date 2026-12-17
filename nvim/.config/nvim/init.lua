@@ -26,9 +26,6 @@
 vim.g.mapleader = '\\'
 vim.g.maplocalleader = '\\'
 
--- Use a specific Node binary for Copilot
-vim.g.copilot_node_command = '/Users/anis/.nvm/versions/node/v22.17.1/bin/node'
-
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = false
 
@@ -126,7 +123,6 @@ rtp:prepend(lazypath)
 -- [[ Configure and install plugins ]]
 require('lazy').setup({
   { 'NMAC427/guess-indent.nvim', opts = {} },
-  'github/copilot.vim',
 
   { -- Adds git related signs to the gutter, as well as utilities for managing changes
     'lewis6991/gitsigns.nvim',
@@ -543,10 +539,6 @@ require('lazy').setup({
   -- require 'kickstart.plugins.lint',
   -- require 'kickstart.plugins.autopairs',
   require 'kickstart.plugins.neo-tree',
-  require 'kickstart.plugins.claudecode',
-  require 'kickstart.plugins.render-markdown',
-  require 'kickstart.plugins.markdown-preview',
-  require 'kickstart.plugins.snacks-image',
   -- require 'kickstart.plugins.gitsigns',
 
   -- { import = 'custom.plugins' },
