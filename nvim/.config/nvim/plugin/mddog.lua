@@ -73,10 +73,11 @@ local function open_herdr(file)
 end
 
 local function open_split(file)
-  if vim.env.HC_TERMINAL_ID then
+  -- tmux first: inside tmux in a Herdr pane, the split belongs in tmux
+  if vim.env.TMUX then
+    run { 'tmux', 'split-window', '-h', '-d', '-t', vim.env.TMUX_PANE or '', 'mdd ' .. vim.fn.shellescape(file) }
+  elseif vim.env.HC_TERMINAL_ID then
     open_herdr(file)
-  elseif vim.env.TMUX then
-    run { 'tmux', 'split-window', '-h', '-d', 'mdd ' .. vim.fn.shellescape(file) }
   else
     error('mddog: run Neovim inside Herdr.app or tmux to open a preview', 0)
   end
